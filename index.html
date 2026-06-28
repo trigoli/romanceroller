@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romance Roller — D&D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>&#9829; Romance Roller &#9829;</h1>
+    <p class="subtitle">A D&amp;D Seduction Mini-Game</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" data-tab="characters">Characters</button>
+    <button class="nav-btn" data-tab="encounter">Romance Encounter</button>
+    <button class="nav-btn" data-tab="diceroller">Dice Roller</button>
+    <button class="nav-btn" data-tab="rules">Rules</button>
+  </nav>
+
+  <main>
+
+    <!-- ── CHARACTERS TAB ── -->
+    <section id="tab-characters" class="tab active">
+      <h2>Party Members</h2>
+      <div id="character-list" class="card-grid"></div>
+
+      <div class="section-divider"></div>
+
+      <details class="collapsible">
+        <summary>&#43; Add New Character</summary>
+        <form id="add-character-form" class="char-form">
+          <div class="form-row">
+            <label>Name<input type="text" name="name" required /></label>
+            <label>Age<input type="number" name="age" min="1" max="999" required /></label>
+            <label>Race<input type="text" name="race" required /></label>
+            <label>Class<input type="text" name="class" required /></label>
+            <label>Hit Dice<input type="text" name="hitdice" placeholder="1d10" required /></label>
+          </div>
+          <h3>Ability Scores</h3>
+          <div class="form-row">
+            <label>Strength<input type="number" name="strength" min="1" max="30" value="10" /></label>
+            <label>Dexterity<input type="number" name="dexterity" min="1" max="30" value="10" /></label>
+            <label>Constitution<input type="number" name="constitution" min="1" max="30" value="10" /></label>
+            <label>Intelligence<input type="number" name="intelligence" min="1" max="30" value="10" /></label>
+            <label>Wisdom<input type="number" name="wisdom" min="1" max="30" value="10" /></label>
+            <label>Charisma<input type="number" name="charisma" min="1" max="30" value="10" /></label>
+          </div>
+          <h3>Skills</h3>
+          <div class="form-row">
+            <label>Acrobatics<input type="number" name="acrobatics" value="0" /></label>
+            <label>Athletics<input type="number" name="athletics" value="0" /></label>
+            <label>Performance<input type="number" name="performance" value="0" /></label>
+            <label>Deception<input type="number" name="deception" value="0" /></label>
+            <label>Persuasion<input type="number" name="persuasion" value="0" /></label>
+          </div>
+          <button type="submit" class="btn-primary">Add Character</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- ── ENCOUNTER TAB ── -->
+    <section id="tab-encounter" class="tab">
+      <h2>Romance Encounter</h2>
+      <p class="hint">Pick who is making the advance and who they're pursuing. The roller handles the rest.</p>
+
+      <div class="encounter-setup">
+        <div class="encounter-slot">
+          <h3>&#128149; Pursuer</h3>
+          <select id="pursuer-select"><option value="">— Select —</option></select>
+          <div id="pursuer-preview" class="mini-card hidden"></div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="encounter-slot">
+          <h3>&#128150; Target</h3>
+          <select id="target-select"><option value="">— Select —</option></select>
+          <div id="target-preview" class="mini-card hidden"></div>
+        </div>
+      </div>
+
+      <button id="roll-encounter-btn" class="btn-primary btn-large" disabled>Roll the Encounter!</button>
+
+      <div id="encounter-result" class="result-box hidden">
+        <div id="result-header"></div>
+        <div id="result-details"></div>
+        <div id="result-log" class="roll-log"></div>
+      </div>
+    </section>
+
+    <!-- ── DICE ROLLER TAB ── -->
+    <section id="tab-diceroller" class="tab">
+      <h2>Dice Roller</h2>
+      <div class="dice-controls">
+        <div class="dice-count">
+          <label>Quantity
+            <input type="number" id="dice-qty" min="1" max="20" value="1" />
+          </label>
+        </div>
+        <div class="dice-buttons">
+          <button class="dice-btn" data-sides="4">d4</button>
+          <button class="dice-btn" data-sides="6">d6</button>
+          <button class="dice-btn" data-sides="8">d8</button>
+          <button class="dice-btn" data-sides="10">d10</button>
+          <button class="dice-btn" data-sides="12">d12</button>
+          <button class="dice-btn" data-sides="20">d20</button>
+          <button class="dice-btn" data-sides="100">d100</button>
+        </div>
+      </div>
+
+      <div id="dice-result" class="dice-result-area hidden">
+        <div id="dice-formula" class="dice-formula"></div>
+        <div id="dice-rolls" class="dice-rolls"></div>
+        <div id="dice-total" class="dice-total"></div>
+      </div>
+
+      <div id="dice-history" class="dice-history"></div>
+    </section>
+
+    <!-- ── RULES TAB ── -->
+    <section id="tab-rules" class="tab">
+      <h2>How It Works</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3>&#127922; Ability Modifier</h3>
+          <code>(ability_score − 10) ÷ 2</code>
+          <p>Rounded down. A score of 10 gives +0, 18 gives +4, 8 gives −1.</p>
+        </div>
+        <div class="rule-card">
+          <h3>&#127919; Seduction DC</h3>
+          <code>12 + STR mod + DEX mod + WIS mod + CHA mod</code>
+          <p>The target's difficulty class. Higher scores make them harder to charm.</p>
+        </div>
+        <div class="rule-card">
+          <h3>&#127881; The Roll</h3>
+          <code>d20 + Persuasion bonus</code>
+          <p>The pursuer rolls a d20 and adds their Persuasion skill bonus. Meet or beat the DC to succeed.</p>
+        </div>
+        <div class="rule-card">
+          <h3>&#11088; Critical Results</h3>
+          <p><strong>Natural 20:</strong> Automatic success — the charm is irresistible.<br/>
+             <strong>Natural 1:</strong> Critical failure — things go very awkwardly.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Romance Roller &mdash; Made with &#9829; for D&amp;D nights</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

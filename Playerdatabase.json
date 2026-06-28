@@ -1,3 +1,4 @@
+
 {
   "player_characters": [
    {
@@ -19,7 +20,8 @@
        "performance": 4,
        "Deception": 4,
        "Persuasion": 7
-     }
+     },
+     "attributes": " "
    },
     {
       "id": 2,
