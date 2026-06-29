@@ -35,9 +35,24 @@
           <div class="form-row">
             <label>Name<input type="text" name="name" required /></label>
             <label>Age<input type="number" name="age" min="1" max="999" required /></label>
-            <label>Race<input type="text" name="race" required /></label>
+            <label>Gender
+              <select name="gender" id="form-gender" required>
+                <option value="">— Select —</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </label>
+            <label>Race
+              <select name="race" id="form-race" required>
+                <option value="">— Select —</option>
+              </select>
+            </label>
             <label>Class<input type="text" name="class" required /></label>
             <label>Hit Dice<input type="text" name="hitdice" placeholder="1d10" required /></label>
+          </div>
+          <div id="form-traits-preview" class="traits-preview hidden">
+            <span class="traits-label">Race Traits:</span>
+            <span id="form-traits-list"></span>
           </div>
           <h3>Ability Scores</h3>
           <div class="form-row">
@@ -48,13 +63,14 @@
             <label>Wisdom<input type="number" name="wisdom" min="1" max="30" value="10" /></label>
             <label>Charisma<input type="number" name="charisma" min="1" max="30" value="10" /></label>
           </div>
-          <h3>Skills</h3>
+          <h3>Skills &amp; Proficiency</h3>
           <div class="form-row">
             <label>Acrobatics<input type="number" name="acrobatics" value="0" /></label>
             <label>Athletics<input type="number" name="athletics" value="0" /></label>
             <label>Performance<input type="number" name="performance" value="0" /></label>
             <label>Deception<input type="number" name="deception" value="0" /></label>
             <label>Persuasion<input type="number" name="persuasion" value="0" /></label>
+            <label title="Used for Intimacy Checks. Usually +2 at level 1-4, +3 at 5-8, +4 at 9-12.">Prof. Bonus<input type="number" name="proficiency" value="2" min="2" max="6" /></label>
           </div>
           <button type="submit" class="btn-primary">Add Character</button>
         </form>
@@ -86,6 +102,50 @@
         <div id="result-header"></div>
         <div id="result-details"></div>
         <div id="result-log" class="roll-log"></div>
+      </div>
+
+      <!-- Endurance Checks (appears after encounter is resolved) -->
+      <div id="endurance-section" class="endurance-section hidden">
+        <div class="section-divider"></div>
+        <h2>&#9876; Endurance Checks</h2>
+        <p class="hint">Each participant rolls their class hit die + CON modifier. The result is how many minutes they last. They may delay up to their CON score extra minutes, or take exhaustion to roll again.</p>
+        <div id="endurance-cards" class="endurance-cards"></div>
+        <div id="endurance-summary" class="endurance-summary hidden"></div>
+      </div>
+
+      <!-- Intimacy Check (appears after a seduction encounter is resolved) -->
+      <div id="intimacy-section" class="intimacy-section hidden">
+        <div class="section-divider"></div>
+        <h2>&#128123; Intimacy Check</h2>
+        <p class="hint">Both participants roll a contested skill check. The winner can adjust endurance and decide whether to continue.</p>
+        <div class="intimacy-setup">
+          <div class="intimacy-slot">
+            <div id="intimacy-name-a" class="intimacy-char-name"></div>
+            <label class="intimacy-label">Skill
+              <select id="intimacy-skill-a">
+                <option value="acrobatics">Acrobatics</option>
+                <option value="athletics">Athletics</option>
+                <option value="performance">Performance</option>
+              </select>
+            </label>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="intimacy-slot">
+            <div id="intimacy-name-b" class="intimacy-char-name"></div>
+            <label class="intimacy-label">Skill
+              <select id="intimacy-skill-b">
+                <option value="acrobatics">Acrobatics</option>
+                <option value="athletics">Athletics</option>
+                <option value="performance">Performance</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <button id="roll-intimacy-btn" class="btn-primary btn-large">Roll Intimacy Check!</button>
+        <div id="intimacy-result" class="result-box hidden">
+          <div id="intimacy-result-header"></div>
+          <div id="intimacy-result-log" class="roll-log"></div>
+        </div>
       </div>
     </section>
 
@@ -142,6 +202,43 @@
           <p><strong>Natural 20:</strong> Automatic success — the charm is irresistible.<br/>
              <strong>Natural 1:</strong> Critical failure — things go very awkwardly.</p>
         </div>
+      </div>
+
+      <h2 style="margin-top:2rem;">Endurance Checks</h2>
+      <div class="rule-card" style="margin-bottom:1rem;">
+        <h3>&#9876; How It Works</h3>
+        <p>Roll your class hit die and add your <strong>CON modifier</strong>. The result is the number of <strong>minutes</strong> until your character reaches their climax.</p>
+        <p style="margin-top:0.6rem;"><strong>Delaying:</strong> A character can delay their climax for up to a number of extra minutes equal to their <strong>CON score</strong> (not modifier — the full score).</p>
+        <p style="margin-top:0.6rem;"><strong>Exhaustion &amp; Extra Rolls:</strong> Once you reach your limit, you may take <strong>1 point of exhaustion</strong> to roll another Endurance Check and keep going. The new result adds to your total. You can keep repeating this until you can no longer move. Each extra roll counts as an additional climax point.</p>
+        <p style="margin-top:0.6rem;"><strong>Satisfying your partner:</strong> You satisfy your partner by forcing at least one climax during the encounter. Multiple successes win no extra mechanical benefit — though they may win eternal love.</p>
+        <p style="margin-top:0.6rem;"><strong>&#9888; 2-Hour Rule:</strong> No spicy exchange may exceed <strong>2 hours total</strong>. It counts as a Long Rest and is considered light activity for that rest. You do <em>not</em> benefit from the Long Rest if the 2 hours are exceeded.</p>
+      </div>
+
+      <h2 style="margin-top:2rem;">Intimacy Skill Check</h2>
+      <div class="rule-card" style="margin-bottom:1.5rem;">
+        <h3>&#128123; How It Works</h3>
+        <p>After resolving Endurance Checks, participants may roll a <strong>contested Intimacy skill check</strong> (Acrobatics, Athletics, or Performance).</p>
+        <p style="margin-top:0.6rem;"><strong>Winner's reward:</strong> Add or subtract <em>twice their proficiency bonus</em> from their own or their partner's endurance total — potentially flipping who taps out first.</p>
+        <p style="margin-top:0.6rem;"><strong>Continuing the encounter:</strong> The winner may allow all participants to roll additional Endurance Checks. Characters may keep repeating this process, gaining exhaustion each round, until everyone is content.</p>
+        <p style="margin-top:0.6rem;"><strong>&#9888; Long Rest Warning:</strong> You do not benefit from a Long Rest if the encounter lasts more than <strong>2 hours total</strong>.</p>
+      </div>
+
+      <h2 style="margin-top:2rem;">Race Traits</h2>
+      <p class="hint">Hover any trait tag on a character card to see its effect. Full reference below.</p>
+      <div class="trait-table">
+        <div class="trait-table-row trait-table-header">
+          <span>Trait</span><span>Effect</span>
+        </div>
+        <div class="trait-table-row"><span class="trait-tag">Attractive</span><span>Advantage on seduction checks against humanoid creatures who do not have this trait.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Endurance</span><span>Automatically maximize spicy Endurance Checks.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Fertile</span><span>Females have Advantage on Pregnancy Checks.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Imaginative</span><span>Advantage on spicy Performance checks against creatures who do not have this trait.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Infertile</span><span>Females have Disadvantage on Pregnancy Checks.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Instinctive</span><span>When rolling an Intimacy skill check, add your proficiency bonus — or double it if already proficient.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Reserved</span><span>All other creatures have Disadvantage on seduction checks against this creature.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Seductive</span><span>Advantage on seduction checks against all creatures that do not have this trait.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Unrelenting</span><span>Endurance Checks are rolled twice and results added together. The maximum time limit before satisfaction is doubled.</span></div>
+        <div class="trait-table-row"><span class="trait-tag">Vigorous</span><span>Do not take a point of exhaustion the 1st, 3rd, or 5th time you extend your duration during a spicy encounter.</span></div>
       </div>
     </section>
 

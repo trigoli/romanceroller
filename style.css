@@ -190,6 +190,122 @@ h3 { color: var(--accent2); margin: 1rem 0 0.5rem; font-size: 1.05rem; }
 }
 .skill-tag span { color: var(--text); font-weight: bold; }
 
+.traits-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.trait-tag {
+  background: linear-gradient(135deg, #2a1530, #3a1a28);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.75rem;
+  color: var(--accent2);
+  font-style: italic;
+  position: relative;
+  cursor: help;
+  white-space: nowrap;
+}
+
+/* Tooltip */
+.trait-tag[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a0a10;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.78rem;
+  font-style: normal;
+  color: var(--text);
+  white-space: normal;
+  width: 220px;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+  line-height: 1.4;
+  pointer-events: none;
+}
+.trait-tag[data-tooltip]:hover::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--accent);
+  z-index: 101;
+  pointer-events: none;
+}
+
+/* Trait reference table in Rules tab */
+.trait-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.trait-table-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.87rem;
+}
+.trait-table-row:last-child { border-bottom: none; }
+.trait-table-row:nth-child(even) { background: var(--surface); }
+.trait-table-row:nth-child(odd)  { background: var(--surface2); }
+.trait-table-header {
+  background: var(--surface2) !important;
+  font-weight: bold;
+  color: var(--gold);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--border) !important;
+}
+.trait-table-row span:last-child { color: var(--text-dim); line-height: 1.4; }
+
+.traits-preview {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--surface2);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.traits-label {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-right: 0.3rem;
+  white-space: nowrap;
+}
+
+.form-row select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 0.4rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+  cursor: pointer;
+}
+.form-row select:focus { outline: none; border-color: var(--accent2); }
+
 .dc-badge {
   margin-top: 0.8rem;
   background: linear-gradient(135deg, var(--surface2), #4a2030);
@@ -246,6 +362,149 @@ h3 { color: var(--accent2); margin: 1rem 0 0.5rem; font-size: 1.05rem; }
 .form-row input:focus { outline: none; border-color: var(--accent2); }
 
 .section-divider { margin: 1.5rem 0; border-top: 1px solid var(--border); }
+
+.prof-tag {
+  border-color: var(--gold-dim) !important;
+  color: var(--gold) !important;
+}
+.prof-tag span { color: var(--gold) !important; }
+
+/* ── Endurance Section ── */
+.endurance-section { margin-top: 0.5rem; }
+
+.endurance-cards {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.endurance-card {
+  flex: 1;
+  min-width: 240px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+}
+
+.endurance-char-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.endurance-meta {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-bottom: 0.8rem;
+  line-height: 1.6;
+}
+.endurance-meta strong { color: var(--text); }
+
+.endurance-rolls {
+  background: var(--surface2);
+  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.84rem;
+  line-height: 1.9;
+}
+
+.endurance-roll-entry { color: var(--text-dim); }
+.exh-note { color: var(--fail); font-size: 0.75rem; margin-left: 0.4rem; }
+
+.endurance-total {
+  border-top: 1px solid var(--border);
+  padding-top: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.endurance-actions { margin-top: 0.4rem; }
+.endurance-actions .btn-primary { margin-top: 0; font-size: 0.85rem; padding: 0.5rem 1rem; }
+
+.endurance-summary {
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  font-size: 0.87rem;
+  line-height: 1.9;
+}
+
+.summary-header {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.summary-row { color: var(--text-dim); }
+.summary-row strong { color: var(--text); }
+
+.summary-note {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  color: var(--accent2);
+  font-style: italic;
+}
+
+.summary-warn {
+  margin-top: 0.5rem;
+  color: var(--fail);
+  font-style: italic;
+}
+.summary-warn strong { color: var(--fail); }
+
+.log-gold { color: var(--gold); font-weight: bold; }
+
+/* ── Intimacy Section ── */
+.intimacy-section {
+  margin-top: 0.5rem;
+}
+.intimacy-setup {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.intimacy-slot {
+  flex: 1;
+  min-width: 180px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.intimacy-char-name {
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.intimacy-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  gap: 0.25rem;
+}
+.intimacy-label select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 0.4rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.intimacy-label select:focus { outline: none; border-color: var(--accent2); }
 
 /* ── Encounter Tab ── */
 .hint {
@@ -333,6 +592,27 @@ h3 { color: var(--accent2); margin: 1rem 0 0.5rem; font-size: 1.05rem; }
   font-style: italic;
   margin-bottom: 1rem;
   font-size: 0.95rem;
+}
+
+/* Advantage / disadvantage labels in roll logs */
+.adv-label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+  margin: 0 0.2rem;
+}
+.adv-label.advantage    { background: #1a3a1a; color: #6dcc88; border: 1px solid #4caf6e; }
+.adv-label.disadvantage { background: #3a1a1a; color: #e08080; border: 1px solid #e05252; }
+.adv-label.straight     { background: var(--surface2); color: var(--text-dim); border: 1px solid var(--border); }
+.adv-dropped { color: var(--text-dim); font-size: 0.8rem; font-style: italic; }
+
+/* Trait reason lines in roll log */
+.log-trait {
+  color: var(--accent2);
+  font-size: 0.8rem;
+  font-style: italic;
+  padding: 0.1rem 0;
 }
 
 .roll-log {
