@@ -212,6 +212,26 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   });
 });
 
+//──Classes tab ────────────────────────────────────────────────────────────
+
+const CLASS_LIST = [
+  {id: '1', classname: 'Artificer', class_hitdice: 'd8'},
+  {id: '2', classname: 'Barbarian', class_hitdice: 'd12'},
+  {id: '3', classname: 'Bard', class_hitdice: 'd8'},
+  {id: '4', classname: 'Blood Hunter', class_hitdice: 'd10'},
+  {id: '5', classname: 'Cleric', class_hitdice: 'd8'},
+  {id: '6', classname: 'Druid', class_hitdice: 'd8'},
+  {id: '7', classname: 'Fighter', class_hitdice: 'd10'},
+  {id: '8', classname: 'Monk', class_hitdice: 'd8'},
+  {id: '9', classname: 'Paladin', class_hitdice: 'd10'},
+  {id: '10', classname: 'Ranger', class_hitdice: 'd10'},
+  {id: '11', classname: 'Rogue', class_hitdice: 'd8'},
+  {id: '12', classname: 'Sorcerer', class_hitdice: 'd6'},
+  {id: '13', classname: 'Warlock', class_hitdice: 'd8'},
+  {id: '14', classname: 'Wizard', class_hitdice: 'd6'},
+]
+
+
 // ── Character Tab ────────────────────────────────────────────────────────────
 const ABILITY_LABELS = [
   { key: 'strength',     label: 'STR' },
@@ -285,6 +305,33 @@ function deleteCharacter(id) {
 }
 
 // ── Race Dropdown Wiring ─────────────────────────────────────────────────────
+function populateClassDropdown() {
+  const sel = document.getElementById('form-class');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">— Select —</option>';
+  CLASS_LIST.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.classname;
+    opt.dataset.hitdice = c.class_hitdice;
+    opt.textContent = `${c.classname} (${c.class_hitdice})`;
+    sel.appendChild(opt);
+  });
+  sel.value = current;
+}
+
+function updateHitDiceFromClass() {
+  const sel = document.getElementById('form-class');
+  const selected = sel.options[sel.selectedIndex];
+  const hitdiceInput = document.getElementById('form-hitdice');
+  if (selected && selected.dataset.hitdice) {
+    hitdiceInput.value = `1${selected.dataset.hitdice}`;
+  } else {
+    hitdiceInput.value = '';
+  }
+}
+
+document.getElementById('form-class').addEventListener('change', updateHitDiceFromClass);
+
 function populateRaceDropdown() {
   const sel = document.getElementById('form-race');
   const current = sel.value;
@@ -329,6 +376,7 @@ document.getElementById('form-gender').addEventListener('change', updateTraitsPr
 document.getElementById('form-race').addEventListener('change', updateTraitsPreview);
 
 // Populate on load
+populateClassDropdown();
 populateRaceDropdown();
 
 // ── Add Character Form ───────────────────────────────────────────────────────
@@ -760,6 +808,42 @@ function renderDiceHistory() {
     </div>`
   ).join('');
 }
+
+// ── Import / Export ──────────────────────────────────────────────────────────
+document.getElementById('download-chars-btn').addEventListener('click', () => {
+  const json = JSON.stringify({ player_characters: characters }, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'RomanceRoller_Characters.json';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('upload-chars-input').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try {
+      const parsed = JSON.parse(evt.target.result);
+      const loaded = parsed.player_characters || parsed;
+      if (!Array.isArray(loaded) || loaded.length === 0) {
+        alert('No characters found in that file.');
+        return;
+      }
+      if (!confirm(`Load ${loaded.length} character(s) from file? This will replace your current roster.`)) return;
+      characters = loaded;
+      saveCharacters(characters);
+      renderCharacters();
+    } catch {
+      alert('Could not read the file — make sure it is a valid Romance Roller JSON export.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = ''; // reset so the same file can be re-loaded if needed
+});
 
 // ── Boot ─────────────────────────────────────────────────────────────────────
 renderCharacters();

@@ -27,6 +27,14 @@
       <h2>Party Members</h2>
       <div id="character-list" class="card-grid"></div>
 
+      <div class="char-toolbar">
+        <button id="download-chars-btn" class="btn-secondary">&#11015; Download as JSON</button>
+        <label class="btn-secondary btn-upload" title="Load a previously downloaded JSON file">
+          &#11014; Load from JSON
+          <input type="file" id="upload-chars-input" accept=".json" hidden />
+        </label>
+      </div>
+
       <div class="section-divider"></div>
 
       <details class="collapsible">
@@ -47,8 +55,12 @@
                 <option value="">— Select —</option>
               </select>
             </label>
-            <label>Class<input type="text" name="class" required /></label>
-            <label>Hit Dice<input type="text" name="hitdice" placeholder="1d10" required /></label>
+            <label>Class
+              <select name="class" id="form-class" required>
+                <option value="">— Select —</option>
+              </select>
+            </label>
+            <label title="Auto-filled from class selection">Hit Dice<input type="text" name="hitdice" id="form-hitdice" placeholder="1d10" required readonly /></label>
           </div>
           <div id="form-traits-preview" class="traits-preview hidden">
             <span class="traits-label">Race Traits:</span>

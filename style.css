@@ -360,6 +360,35 @@ h3 { color: var(--accent2); margin: 1rem 0 0.5rem; font-size: 1.05rem; }
   width: 100%;
 }
 .form-row input:focus { outline: none; border-color: var(--accent2); }
+.form-row input[readonly] { color: var(--gold); border-color: var(--gold-dim); cursor: default; }
+
+.char-toolbar {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+.btn-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  user-select: none;
+}
 
 .section-divider { margin: 1.5rem 0; border-top: 1px solid var(--border); }
 
